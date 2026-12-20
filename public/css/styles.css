@@ -431,17 +431,15 @@ img {
 /* Playbook */
 
 .playbook-grid {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 28px;
-  justify-content: center;
 }
 
 /* Card grid */
 
 .card-grid {
-  display: flex;
+  display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 28px;
 }
@@ -783,36 +781,6 @@ img {
     font-size: 30px;
   }
 
-  .menu-button {
-    display: block;
-    position: absolute;
-    color: white;
-    background: rgb(255, 102, 0);
-    border-radius: 5px;
-    border: 0;
-    padding: 10px;
-    z-index: 10;
-    top: 50%;
-    right: -12px;
-    transform: translateY(-50%);
-  }
-
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    flex-direction: column;
-    background-color: white;
-    z-index: 100;
-  }
-
-
-  .site-header .nav-links.is-open {
-    display: flex;
-  }
-
   .site-header .container {
     flex-wrap: nowrap;
   }
@@ -821,7 +789,7 @@ img {
     position: static;
   }
 
-  .site-header .menu-button {
+  .site-header--home .menu-button {
     display: block;
     position: absolute;
     top: 50%;
@@ -835,8 +803,19 @@ img {
     padding: 10px;
   }
 
-  .site-header .nav-links.is-open {
-    display: block;
+  .site-header--home .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    background-color: white;
+    z-index: 100;
+  }
+
+  .site-header--home .nav-links.is-open {
+    display: flex;
     padding: 0.5rem 0;
   }
 
@@ -876,8 +855,8 @@ img {
     order: 0;
   }
 
-  .card-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .playbook-grid, .card-grid {
+    grid-template-columns: 1fr;
   }
 
   .contact-layout {
@@ -895,11 +874,8 @@ img {
     font-size: 34px;
   }
 
-  .card-grid {
+  .playbook-grid, .card-grid {
     grid-template-columns: 1fr;
-    flex-direction: column;
-    width: 100%;
-    max-width: none;
   }
 
   .card {
