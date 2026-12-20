@@ -31,7 +31,12 @@ html {
 
 body {
   margin: 0;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   font-weight: 400;
   font-size: 17px;
   line-height: 1.6;
@@ -78,6 +83,8 @@ img {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .section {
@@ -168,7 +175,13 @@ img {
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--orange) 0%, var(--orange) 50%, var(--ink) 50%, var(--ink) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--orange) 0%,
+    var(--orange) 50%,
+    var(--ink) 50%,
+    var(--ink) 100%
+  );
 }
 
 .nav-links {
@@ -187,7 +200,7 @@ img {
 }
 
 .nav-links a:hover,
-.nav-links a[aria-current='page'] {
+.nav-links a[aria-current="page"] {
   color: var(--orange-dark);
 }
 
@@ -202,7 +215,13 @@ img {
 }
 
 .site-header--home .logo-mark {
-  background: linear-gradient(135deg, var(--orange) 0%, var(--orange) 50%, var(--white) 50%, var(--white) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--orange) 0%,
+    var(--orange) 50%,
+    var(--white) 50%,
+    var(--white) 100%
+  );
 }
 
 .site-header--home .container {
@@ -348,7 +367,7 @@ img {
 }
 
 .check-list li::before {
-  content: '';
+  content: "";
   position: absolute;
   left: 0;
   top: 6px;
@@ -467,7 +486,7 @@ img {
 }
 
 .icon-dot::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 13px;
   border-radius: 50%;
@@ -755,6 +774,50 @@ img {
   padding-top: 24px;
 }
 
+@media (max-width: 850px) {
+  .site-header--home .container {
+    flex-wrap: nowrap;
+  }
+
+  .site-header--home nav {
+    position: static;
+  }
+
+  .site-header--home .menu-button {
+    display: block;
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    transform: translateY(-50%);
+    z-index: 10;
+    color: white;
+    background: rgb(255, 102, 0);
+    border: 0;
+    border-radius: 5px;
+    padding: 10px;
+  }
+
+  .site-header--home .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    background-color: white;
+    z-index: 100;
+  }
+
+  .site-header--home .nav-links.is-open {
+    display: flex;
+    padding: 0.5rem 0;
+  }
+
+  .site-header--home .nav-links a:not(.btn) {
+    color: var(--ink);
+  }
+}
+
 @media (max-width: 768px) {
   h1 {
     font-size: 40px;
@@ -762,6 +825,24 @@ img {
 
   h2 {
     font-size: 30px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-image {
+    width: 100%;
+  }
+
+  .hero-media {
+    order: -1;
+    width: 100%;
+  }
+
+  .hero-inner {
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .section {
@@ -778,8 +859,9 @@ img {
     order: 0;
   }
 
+  .playbook-grid,
   .card-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
   }
 
   .contact-layout {
@@ -797,6 +879,7 @@ img {
     font-size: 34px;
   }
 
+  .playbook-grid,
   .card-grid {
     grid-template-columns: 1fr;
   }
