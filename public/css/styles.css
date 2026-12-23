@@ -1,7 +1,7 @@
 /* Calico Media marketing site */
 @font-face {
   font-family: "Inter";
-  src: url("./images/Inter_18pt-Regular.ttf") format("truetype");
+  src: url("../images/Inter_18pt-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -9,7 +9,7 @@
 
 @font-face {
   font-family: "Inter";
-  src: url("./images/fonts/Inter_18pt-Bold.ttf") format("truetype");
+  src: url("../images/Inter_18pt-Bold.ttf") format("truetype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -881,6 +881,7 @@ img {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex-direction: column;
   }
 
   .site-nav .nav-links {
@@ -904,7 +905,7 @@ img {
     border: 0;
     border-radius: 6px;
     background: transparent;
-    color: inherit;
+    color: white;
     font-size: 1.5rem;
     cursor: pointer;
   }
@@ -914,47 +915,6 @@ img {
   }
 }
 
-@media (max-width: 860px) {
-  .desktop-nav {
-    display: none;
-  }
-
-  .menu-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .site-nav .nav-links {
-    display: none;
-  }
-
-  .site-header {
-    position: relative;
-  }
-
-  .site-header--home .desktop-nav {
-    display: none;
-  }
-
-  .site-header--home .menu-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 44px;
-    min-height: 44px;
-    border: 0;
-    border-radius: 6px;
-    background: transparent;
-    color: inherit;
-    font-size: 1.5rem;
-    cursor: pointer;
-  }
-
-  .site-header--home .mobile-menu[hidden] {
-    display: none;
-  }
-}
 
 @media (max-width: 700px) {
   h1 {
