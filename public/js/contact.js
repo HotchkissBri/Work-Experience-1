@@ -1,5 +1,19 @@
 const form = document.getElementById('contact-form');
 const statusEl = document.getElementById('form-status');
+  const menuButton = document.querySelector(".menu-toggle");
+  const mobileMenu = document.querySelector("#mobile-menu");
+
+  menuButton.addEventListener("click", () => {
+    const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
+
+    menuButton.setAttribute("aria-expanded", String(!isExpanded));
+    menuButton.setAttribute(
+      "aria-label",
+      isExpanded ? "Open navigation menu" : "Close navigation menu"
+    );
+    mobileMenu.hidden = isExpanded;
+  });
+
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
