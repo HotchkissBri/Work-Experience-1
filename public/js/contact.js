@@ -3,6 +3,7 @@ const statusEl = document.getElementById('form-status');
   const menuButton = document.querySelector(".menu-toggle");
   const mobileMenu = document.querySelector("#mobile-menu");
 
+  if (menuButton && mobileMenu) {
   menuButton.addEventListener("click", () => {
     const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
 
@@ -13,6 +14,7 @@ const statusEl = document.getElementById('form-status');
     );
     mobileMenu.hidden = isExpanded;
   });
+}
 
 
 form.addEventListener('submit', async (event) => {
