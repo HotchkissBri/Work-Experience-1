@@ -18,6 +18,17 @@ app.post('/contact', (req, res) => {
     return res.status(400).json({ ok: false, error: 'Please fill in your name, email and message.' });
   }
 
+const honeypot = (req.body.website || '').trim();
+const formLoadedAt = Number(req.body.formLoadedAt);
+const submittedTooSoon =
+  !Number.isFinite(formLoadedAt) ||
+  Date.now() - formLoadedAt < 3000;
+
+if (honeypot || submittedTooSoon) {
+  return res.json({ message: "Thanks, we'll be in touch" });
+}
+
+
   sendToSupport({ name, email, message });
   res.json({ ok: true });
 });
